@@ -16,8 +16,6 @@ if command -v git &>/dev/null; then
     if [[ "${current_branch}" == "${branch_input}" ]]; then
       printf "\x1B[0;38;5;46mCurrently on branch: \x1B[0;38;5;226m%s\x1B[0;38;5;46m ... Pulling ...\x1B[0m\n" "${branch_input}"
     else
-      printf "\x1B[0;38;5;46mSwitching to branch: \x1B[0;38;5;226m%s\x1B[0m\n" "${branch_input}"
-
       if ! git checkout "${branch_input}"; then
         printf "\x1B[0;38;5;196mFailed to checkout branch: %s\x1B[0m\n" "${branch_input}"
         return 1
@@ -25,6 +23,6 @@ if command -v git &>/dev/null; then
     fi
 
     # Pull latest changes.
-    git pull -v
+    git pull --verbose --ff-only
   }
 fi
