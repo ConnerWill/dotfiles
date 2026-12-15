@@ -20,55 +20,107 @@ local terminal_opts = {
 -- already exist in the plugin; only the extra ones are defined here.
 local extra_prompts = {
   refactor = "Suggest refactoring improvements for @this",
-  format   = "Reformat @this to follow standard style conventions",
-  commit   = "Write a conventional commit message for the staged changes. Do not commit.",
+  format = "Reformat @this to follow standard style conventions",
+  commit = "Write a conventional commit message for the staged changes. Do not commit.",
 }
 
 -- { key, prompt text or select() name, description, modes }
 local prompt_keys = {
-  { "<leader>oe", "Explain @this and its context",                    "OpenCode Explain"     },
-  { "<leader>or", "Review @this for correctness and readability",     "OpenCode Review"      },
-  { "<leader>od", "Add comments documenting @this",                   "OpenCode Document"    },
-  { "<leader>ot", "Add tests for @this",                              "OpenCode Test"        },
-  { "<leader>of", "Fix @diagnostics",                                 "OpenCode Fix"         },
-  { "<leader>oO", "Optimize @this for performance and readability",   "OpenCode Optimize"    },
-  { "<leader>oi", "Implement @this",                                  "OpenCode Implement"   },
-  { "<leader>oD", "Explain @diagnostics",                             "OpenCode Diagnostics" },
-  { "<leader>oR", extra_prompts.refactor,                             "OpenCode Refactor"    },
-  { "<leader>oF", extra_prompts.format,                               "OpenCode Format"      },
-  { "<leader>om", extra_prompts.commit,                               "OpenCode Commit Msg"  },
+  { "<leader>oe", "Explain @this and its context", "OpenCode Explain" },
+  { "<leader>or", "Review @this for correctness and readability", "OpenCode Review" },
+  { "<leader>od", "Add comments documenting @this", "OpenCode Document" },
+  { "<leader>ot", "Add tests for @this", "OpenCode Test" },
+  { "<leader>of", "Fix @diagnostics", "OpenCode Fix" },
+  { "<leader>oO", "Optimize @this for performance and readability", "OpenCode Optimize" },
+  { "<leader>oi", "Implement @this", "OpenCode Implement" },
+  { "<leader>oD", "Explain @diagnostics", "OpenCode Diagnostics" },
+  { "<leader>oR", extra_prompts.refactor, "OpenCode Refactor" },
+  { "<leader>oF", extra_prompts.format, "OpenCode Format" },
+  { "<leader>om", extra_prompts.commit, "OpenCode Commit Msg" },
 }
 
 local keys = {
   { "<leader>o", group = "OpenCode", mode = { "n", "x" } }, -- which-key group
 
   -- Chat / session control
-  { "<leader>oo", function() require("snacks.terminal").toggle(opencode_cmd, terminal_opts) end,
-    desc = "OpenCode Toggle" },
-  { "<leader>oa", function() require("opencode").ask("@this: ") end,
-    desc = "OpenCode Ask", mode = { "n", "x" } },
-  { "<leader>os", function() require("opencode").select() end,
-    desc = "OpenCode Select", mode = { "n", "x" } },
-  { "<leader>ob", function() require("opencode").ask("@buffer: ") end,
-    desc = "OpenCode Ask (buffer)" },
-  { "<leader>oB", function() require("opencode").ask("@buffers: ") end,
-    desc = "OpenCode Ask (open buffers)" },
-  { "<leader>on", function() require("opencode").command("session.new") end,
-    desc = "OpenCode New Session" },
-  { "<leader>ox", function() require("opencode").command("session.interrupt") end,
-    desc = "OpenCode Stop" },
+  {
+    "<leader>oo",
+    function()
+      require("snacks.terminal").toggle(opencode_cmd, terminal_opts)
+    end,
+    desc = "OpenCode Toggle",
+  },
+  {
+    "<leader>oa",
+    function()
+      require("opencode").ask("@this: ")
+    end,
+    desc = "OpenCode Ask",
+    mode = { "n", "x" },
+  },
+  {
+    "<leader>os",
+    function()
+      require("opencode").select()
+    end,
+    desc = "OpenCode Select",
+    mode = { "n", "x" },
+  },
+  {
+    "<leader>ob",
+    function()
+      require("opencode").ask("@buffer: ")
+    end,
+    desc = "OpenCode Ask (buffer)",
+  },
+  {
+    "<leader>oB",
+    function()
+      require("opencode").ask("@buffers: ")
+    end,
+    desc = "OpenCode Ask (open buffers)",
+  },
+  {
+    "<leader>on",
+    function()
+      require("opencode").command("session.new")
+    end,
+    desc = "OpenCode New Session",
+  },
+  {
+    "<leader>ox",
+    function()
+      require("opencode").command("session.interrupt")
+    end,
+    desc = "OpenCode Stop",
+  },
 
   -- Operator: `go{motion}` / `goo` (dot-repeatable)
-  { "go",  function() return require("opencode").operator("@this ") end,
-    desc = "Send range to OpenCode", mode = { "n", "x" }, expr = true },
-  { "goo", function() return require("opencode").operator("@this ") .. "_" end,
-    desc = "Send line to OpenCode", expr = true },
+  {
+    "go",
+    function()
+      return require("opencode").operator("@this ")
+    end,
+    desc = "Send range to OpenCode",
+    mode = { "n", "x" },
+    expr = true,
+  },
+  {
+    "goo",
+    function()
+      return require("opencode").operator("@this ") .. "_"
+    end,
+    desc = "Send line to OpenCode",
+    expr = true,
+  },
 }
 
 for _, p in ipairs(prompt_keys) do
   table.insert(keys, {
     p[1],
-    function() require("opencode").prompt(p[2]) end,
+    function()
+      require("opencode").prompt(p[2])
+    end,
     desc = p[3],
     mode = { "n", "x" },
   })
@@ -99,7 +151,9 @@ return {
         pattern = "OpencodeEvent:session.execution.started",
         callback = function()
           local win = require("snacks.terminal").get(opencode_cmd, { create = false })
-          if win then win:show() end
+          if win then
+            win:show()
+          end
         end,
       })
     end,
