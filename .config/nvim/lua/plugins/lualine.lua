@@ -10,6 +10,13 @@ return {
       table.insert(opts.sections.lualine_x, "fileformat") -- Shows fileformat in lualine
       table.insert(opts.sections.lualine_x, "encoding") -- Shows encoding in lualine
       table.insert(opts.sections.lualine_x, "filetype") -- Shows filetype in lualine
+
+      -- Show the connected OpenCode server and its status (only if opencode.nvim is installed)
+      if vim.fn.executable("opencode") == 1 then
+        table.insert(opts.sections.lualine_z, {
+          function() return require("opencode").statusline() end,
+        })
+      end
     end,
   },
 }
