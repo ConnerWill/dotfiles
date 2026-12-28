@@ -1,0 +1,6 @@
+[appearance]
+nvim_navigation = true
+
+[keybindings]
+leader_key = ""
+preset = "tmux"
