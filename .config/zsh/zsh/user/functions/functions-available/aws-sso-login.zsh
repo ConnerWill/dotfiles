@@ -16,7 +16,7 @@ if command -v aws 2>&1 >/dev/null; then
 
     printf "\x1B[0;38;5;226mLogging into AWS profile: \x1B[0;38;5;201m%s\x1B[0m\n" "${profile_input}"
     if aws sso login --no-browser --use-device-code --profile "${profile_input}"; then
-      printf "\x1B[0;38;5;46mLogged into profile: \x1B[0;38;5;201m%s\x1B[0m\n"
+      printf "\x1B[0;38;5;46mLogged into profile: \x1B[0;38;5;201m%s\x1B[0m\n" "${profile_input}"
       return 0
     else
       printf "\x1B[0;38;5;196mCould NOT log into profile: \x1B[0;38;5;201m%s\x1B[0m\n"
